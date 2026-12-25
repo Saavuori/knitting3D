@@ -7,6 +7,7 @@
 <meta name="description" content="Rotate and zoom real knitted structure in 3D. Learn each stitch step by step, compare eight fabrics and follow four projects row by row.">
 <meta name="theme-color" content="#dfe3ef">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:title" content="Loopwise: learn knitting in 3D"><meta property="og:image" content="img/beanie.webp">
 <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,6 +28,7 @@
     <div id="view" role="img" aria-label="3D model. Drag to rotate, pinch or scroll to zoom."></div>
     <p class="hint" id="hint">Drag to rotate, pinch or scroll to zoom</p>
     <p class="load" id="load" role="status">Loading the model…</p>
+    <button id="install" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Install app</button>
     <div class="tools">
       <button id="colour" aria-expanded="false" aria-controls="yarns" title="Yarn colour"><i></i><span class="sr">Yarn colour</span></button>
       <button id="flip" title="See the other side"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7 4 12l4 5M16 7l4 5-4 5"/></svg><span class="sr">See the other side</span></button>

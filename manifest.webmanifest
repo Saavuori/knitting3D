@@ -1,1 +1,50 @@
-{"name":"Loopwise","short_name":"Loopwise","start_url":"./","display":"standalone","background_color":"#dfe3ef","theme_color":"#dfe3ef","icons":[{"src":"img/icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+ "id": "./",
+ "name": "Loopwise: learn knitting in 3D",
+ "short_name": "Loopwise",
+ "description": "Learn knitting with 3D models you can rotate and zoom.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#dfe3ef",
+ "theme_color": "#dfe3ef",
+ "lang": "en",
+ "categories": [
+  "education",
+  "lifestyle"
+ ],
+ "icons": [
+  {
+   "src": "img/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "img/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Learn",
+   "url": "./#learn/knit"
+  },
+  {
+   "name": "Stitches",
+   "url": "./#stitches/cable"
+  },
+  {
+   "name": "Projects",
+   "url": "./#projects/beanie"
+  }
+ ]
+}

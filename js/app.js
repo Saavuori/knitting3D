@@ -135,5 +135,10 @@ function projectUI() {
 }
 addEventListener('hashchange', route);
 addEventListener('keydown', e => { if (e.target.matches('input') || e.metaKey || e.ctrlKey) return; if (e.key === 'ArrowRight') $('n')?.click(); if (e.key === 'ArrowLeft') $('b')?.click(); });
+let offer = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; $('install').hidden = false; });
+addEventListener('appinstalled', () => { offer = null; $('install').hidden = true; });
+$('install').onclick = async () => { if (!offer) return; const o = offer; offer = null; $('install').hidden = true; await o.prompt(); };
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline mode is off:', e.message));
 window.app = { stage, get model() { return model; } };
 route();
