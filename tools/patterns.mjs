@@ -101,8 +101,8 @@ function scarf() {
   const n = 22, N = 138;
   const c1 = cable({ start: 8, half: 3, every: 8, first: 9, front: -1 });
   const sym = (r, c) => {
-    if (c < 3 || c > 18) return r % 2 ? 'p' : 'k';                      // garter edge
-    if (r < 4 || r > N - 4) return r % 2 ? 'p' : 'k';
+    if (c < 3 || c > 18) return r % 2 ? 'k' : 'p';                      // garter edge
+    if (r < 4 || r > N - 4) return r % 2 ? 'k' : 'p';
     if (c1.inside(c)) return 'k'; if (c === 6 || c === 7 || c === 14 || c === 15) return 'p';
     return 'k';
   };

@@ -1,5 +1,7 @@
 # Loopwise
 
+**[Open the app: saavuori.github.io/knitting3d](https://saavuori.github.io/knitting3d/)**
+
 Learn knitting with 3D models you can rotate and zoom. Built with three.js, no build step.
 
 - **Learn**: seven techniques animated with needles and yarn: cast on, knit, purl, yarn over, k2tog, cable cross, bind off.
