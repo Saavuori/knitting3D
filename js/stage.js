@@ -31,7 +31,7 @@ export class Stage {
       const dt = Math.min(.05, (t - last) / 1000); last = t;
       if (document.hidden) return;
       if (this.onFrame && this.onFrame(dt)) this.dirty = 2;
-      if (this.fly) { const f = this.fly; f.t = Math.min(1, f.t + dt / f.d); const e = 1 - (1 - f.t) ** 3; this.camera.position.lerpVectors(f.p0, f.p1, e); c.target.lerpVectors(f.t0, f.t1, e); if (f.t === 1) this.fly = null; this.dirty = 2; }
+      if (this.fly) { const f = this.fly; f.t = Math.min(1, f.t + dt / f.d); const e = 1 - (1 - f.t) ** 3; c.target.lerpVectors(f.t0, f.t1, e); const A = new THREE.Spherical().setFromVector3(f.p0.clone().sub(f.t0)), B = new THREE.Spherical().setFromVector3(f.p1.clone().sub(f.t1)); let g = B.theta - A.theta; if (g > Math.PI) g -= 2 * Math.PI; if (g < -Math.PI) g += 2 * Math.PI; A.radius += (B.radius - A.radius) * e; A.phi += (B.phi - A.phi) * e; A.theta += g * e; this.camera.position.setFromSpherical(A).add(c.target); if (f.t === 1) this.fly = null; this.dirty = 2; }
       this.fill.position.copy(this.camera.position); c.update(); if (this.dirty > 0) { this.dirty--; r.render(this.scene, this.camera); }
     });
   }

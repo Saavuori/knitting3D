@@ -12,20 +12,21 @@ try { stage = new Stage($('view')); } catch (e) { $('view').replaceWith(el('<div
 const colour = () => picked || defaults[id] || '#c0425f';
 function paint() { document.documentElement.style.setProperty('--yarn', colour()); model?.tint(colour()); stage.wake(); document.querySelectorAll('#yarns button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === colour())); }
 
-yarns.forEach(([n, c]) => { const b = el(`<button data-c="${c}" style="--c:${c}" title="${n}"><span class="sr">${n}</span></button>`); b.onclick = () => { picked = c; paint(); }; $('yarns').append(b); });
+yarns.forEach(([n, c]) => { const b = el(`<button data-c="${c}" style="--c:${c}" title="${n}"><span class="sr">${n}</span></button>`); b.onclick = () => { picked = c; paint(); if (innerWidth < 860) $('colour').click(); }; $('yarns').append(b); });
 $('colour').onclick = () => { const h = $('yarns').hidden = !$('yarns').hidden; $('colour').setAttribute('aria-expanded', !h); };
 $('in').onclick = () => stage.zoom(.7); $('out').onclick = () => stage.zoom(1.4);
 let side = 1;
-const look = (now) => { const f = facing(); stage.touched = false; stage.frame(model.box(), [f[0] * side, f[1], f[2] * side], now, tab === 'learn' ? .98 : innerWidth < 860 ? 1.0 : 1.1); };
-const facing = () => tab === 'learn' ? model.def.dir : id === 'cowl' ? [.3, .5, 1] : id === 'beanie' ? [.35, .3, 1] : id === 'mitt' ? [-.1, .14, 1] : [.28, .12, 1];
+const look = (now) => { const f = facing(); stage.touched = false; stage.frame(model.box(), [f[0] * side, f[1], f[2] * side], now, tab === 'learn' ? .98 : innerWidth < 860 ? 1.04 : 1.1); };
+const facing = () => tab === 'learn' ? techniques[id].steps[step][4] || model.def.dir : id === 'cowl' ? [.3, .5, 1] : id === 'beanie' ? [.35, .3, 1] : id === 'mitt' ? [-.1, .14, 1] : [.28, .12, 1];
 $('flip').onclick = () => { side *= -1; look(); };
 $('reset').onclick = () => { side = 1; look(); };
 stage.controls.addEventListener('start', () => { $('hint').style.opacity = 0; $('yarns').hidden = true; });
 
+setTimeout(() => { $('hint').style.opacity = 0; }, 7000);
 /* ---- routing ---- */
 async function route() {
   let [t, i] = location.hash.slice(1).split('/'); if (!sets[t]) { t = 'projects'; i = 'beanie'; } if (!sets[t][i]) i = Object.keys(sets[t])[0];
-  const my = ++token, newTab = t !== tab; tab = t; id = i; step = 0; anim = null; side = 1;
+  const my = ++token, newTab = t !== tab; tab = t; id = i; step = 0; anim = null; side = 1; $('yarns').hidden = true;
   document.querySelectorAll('nav a').forEach(a => a.dataset.tab === t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = `${sets[t][i].name} · Loopwise`;
   if (newTab) { $('picker').replaceChildren(...Object.entries(sets[t]).map(([k, v]) => el(`<a href="#${t}/${k}" data-id="${k}"><img src="img/${t === "learn" && k === "cable" ? "cablecross" : k}.webp" alt="" width="160" height="160">${v.name}</a>`))); }
@@ -65,7 +66,7 @@ function learnUI() {
   $('dock').replaceChildren(dock);
   go = (i) => {
     step = i; mark(i); $('b').disabled = i === 0; $('n').textContent = i === S.length - 1 ? 'Start over' : 'Next step';
-    const [a, b] = S[i]; let t = a, hold = 0; model.set(a); stage.wake();
+    if (!stage.touched) look(); const [a, b] = S[i]; let t = a, hold = 0; model.set(a); stage.wake();
     if (a === b) { anim = null; return; }
     if (calm) { model.set(b); anim = null; return; }
     anim = dt => { if (hold > 0) { hold -= dt; if (hold <= 0) t = a; return false; } t = Math.min(b, t + dt * .85); model.set(t); if (t >= b) hold = 1.8; return true; };

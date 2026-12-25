@@ -103,14 +103,16 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
   .hint{top:14px;bottom:auto;font-size:14px}
   .picker{display:flex;overflow-x:auto;gap:10px;padding:14px 16px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
   .picker::-webkit-scrollbar{display:none}
-  .picker a{flex:0 0 66px;font-size:12.5px;scroll-snap-align:center}
+  .picker a{flex:0 0 74px;font-size:12px;scroll-snap-align:center}
   .body{padding:8px 18px 20px}
   h1{font-size:27px}
   .intro{margin-top:5px}
   .steps{margin-top:12px}
   .dock{padding:8px 14px 9px;gap:2px}
   .btns button{height:48px}
-  .now{min-height:0;margin-top:12px}
+  .now{min-height:0;margin:6px 0 14px;order:-1}
+  .body{display:flex;flex-direction:column}
+  .steps .link{margin-left:52px}
 }
 @media (max-height:520px) and (max-width:960px){
   main{grid-template:minmax(0,1fr) auto/minmax(0,1fr) minmax(300px,44vw)}
