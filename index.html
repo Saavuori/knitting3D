@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Loopwise: learn knitting in 3D</title>
+<meta name="description" content="Rotate and zoom real knitted structure in 3D. Learn each stitch step by step, compare eight fabrics and follow four projects row by row.">
+<meta name="theme-color" content="#dfe3ef">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Loopwise: learn knitting in 3D"><meta property="og:image" content="img/beanie.webp">
+<link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"./js/lib/three.module.min.js"}}</script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#learn/knit">Loopwise</a>
+  <nav aria-label="Sections">
+    <a href="#learn/knit" data-tab="learn"><svg viewBox="0 0 24 24"><path d="M4 20 19 5M20 20 5 5M3 3l3 1M21 3l-3 1"/></svg>Learn</a>
+    <a href="#stitches/cable" data-tab="stitches"><svg viewBox="0 0 24 24"><path d="M4 4l4 6 4-6 4 6 4-6M4 13l4 6 4-6 4 6 4-6"/></svg>Stitches</a>
+    <a href="#projects/beanie" data-tab="projects"><svg viewBox="0 0 24 24"><path d="M4 16v-2a8 8 0 0 1 16 0v2M3 16h18v4H3zM12 6V3"/></svg>Projects</a>
+  </nav>
+</header>
+<main>
+  <section class="stage" aria-label="3D model">
+    <div id="view" role="img" aria-label="3D model. Drag to rotate, pinch or scroll to zoom."></div>
+    <p class="hint" id="hint">Drag to rotate, pinch or scroll to zoom</p>
+    <p class="load" id="load" role="status">Loading the model…</p>
+    <div class="tools">
+      <button id="colour" aria-expanded="false" aria-controls="yarns" title="Yarn colour"><i></i><span class="sr">Yarn colour</span></button>
+      <button id="flip" title="See the other side"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7 4 12l4 5M16 7l4 5-4 5"/></svg><span class="sr">See the other side</span></button>
+      <button id="in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span class="sr">Zoom in</span></button>
+      <button id="out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg><span class="sr">Zoom out</span></button>
+      <button id="reset" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="sr">Reset view</span></button>
+    </div>
+    <div class="yarns" id="yarns" hidden></div>
+  </section>
+  <section class="panel" aria-live="off">
+    <div class="picker" id="picker"></div>
+    <div class="body" id="body"></div>
+  </section>
+  <div class="dock" id="dock"></div>
+</main>
+<noscript>Loopwise needs JavaScript and WebGL to draw the 3D models.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
